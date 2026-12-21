@@ -61,7 +61,7 @@ For the PGW simulation, the projected, time-evolving GHG concentrations from the
 CONUS404 PGW design
 -------------------
 
-.. figure:: _static/your-plot-filename.png
+.. figure:: _static/CONUS404-pgw-design.png
    :alt: Schematic diagram of the CONUS404 PGW forcing construction.
    :align: center
    :width: 100%
