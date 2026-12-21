@@ -1,0 +1,69 @@
+3. CONUS404 PGW dataset
+=======================
+
+Concept of the PGW approach
+---------------------------
+
+The pseudo-global warming (PGW) framework modifies historical conditions with projected mean GCM changes to preserve synoptic variability while isolating future thermodynamic forcing. Mathematically, the PGW approach can be expressed as:
+
+.. math::
+
+   \text{PGW} = \text{CTRL} + \Delta \tag{1}
+
+CTRL and PGW represent the boundary conditions of two regional climate model (RCM) simulations of the past and future climate conditions, respectively, and :math:`\Delta` is the future changes often referred to as climate change deltas. :math:`\Delta` must be computed from a separate climate projection as:
+
+.. math::
+
+   \Delta = \text{PROJ} - \text{HIST} \tag{2}
+
+where PROJ is a future time slice of a climate projection and HIST is the corresponding historical time slice coming from simulations under the same radiative forcing scenario. Both PROJ and HIST periods must be chosen to be long enough to reduce the effects of internal variability (average of ~30 years) or constructed using ensemble means (Brogli et al., 2023).
+
+CONUS404 PGW
+------------
+
+The future climate simulation is designed to downscale the late-century climate over the CONUS projected by the Coupled Model Intercomparison Project Phase 6 (CMIP6) under the Shared Socioeconomic Pathway (SSP) 3–7.0 emission scenario using the PGW method. This approach applies climate perturbations derived from GCM projections to adjust the reanalysis-based initial and boundary forcing used in baseline historical regional climate simulations, allowing for the simulation of global climate change effects on a regional scale without requiring full future boundary conditions. As such, it is expected that the lateral boundary forcing in the PGW simulation reflects the mean late-21st-century climatological conditions projected by GCMs, while preserving daily weather system variability similar to historical conditions.
+
+In Equations (1) and (2) above, CONUS404 used ERA5 initial and boundary conditions from WY1980–2024 (CTRL). :math:`\Delta` represents a near-term climate change signal: PROJ covers WY2022–2066 and HIST covers WY1980–2024. PROJ and HIST are based on the 100-member ensemble mean data of the CESM2 Large Ensemble Community Project (LENS2). LENS2 used the Shared Socioeconomic Pathway radiative forcing scenario 3 (SSP3-7.0) for future projection, which indicates a high-emission and accelerated warming scenario with a radiative forcing level of 7.0 W/m\ :sup:`2` by the end of this century. This can be expressed as:
+
+.. math::
+
+   \text{CONUS404 PGW} = \text{ERA5}_{\text{WY1980-2024}} + \text{LENS2}_{\text{WY2022-2066}} - \text{LENS2}_{\text{WY1980-2024}}
+
+More specifically, the climate perturbations for CONUS404 PGW were derived from the Community Earth System Model version 2 (CESM2) Large Ensemble (LENS2) simulations, which consist of 100 members at a 1-degree horizontal resolution covering the period 1850–2100 under CMIP6 historical and SSP3-7.0 future radiative forcing scenarios:
+
+.. math::
+
+   \text{WRFinput} = \text{ERA5} + \Delta\text{LENS2}_{\text{SSP370}} \tag{3}
+
+.. math::
+
+   \Delta\text{LENS2}_{\text{SSP370}} = \text{LENS2}_{2060\text{--}2080} - \text{LENS2}_{2000\text{--}2020} \tag{4}
+
+where :math:`\Delta\text{LENS2}_{\text{SSP370}}` is the ensemble-mean monthly change signal under the CMIP6 SSP3-7.0 scenario. The monthly perturbations were extracted between the PROJ and CTRL ensemble means within a moving 11-year window centered at the processed year. These time-varying monthly perturbations were interpolated to the ERA5 analysis times and applied as the new analyses for the PGW simulation. In practice, LENS2 data from 5 years before WY1980 and after WY2063 was included in the calculations of the :math:`\Delta` signals.
+
+The monthly perturbed physical fields include:
+
+* Geopotential height
+* Horizontal wind
+* Air temperature
+* Relative humidity
+* Sea level pressure
+* Sea surface temperature (SST)
+* Soil temperature
+* Sea ice fraction
+
+These fields are assumed to be valid at the middle of each month and are linearly interpolated to the hourly ERA5 data. It is important to note that introducing a climate perturbation can roughly preserve the hydrostatic, geostrophic, and thermal wind balances in large-scale dynamics because the difference between two balanced mean climatological fields approximately maintains the linear relationships among the temperature, geopotential height, and horizontal wind perturbation fields.
+
+To maintain consistency with the imposed climate warming signal, the concentrations of all greenhouse gas (GHG) species used in the radiative transfer model are adjusted to levels representative of the 2070s, following the CMIP6 SSP3-7.0 scenario (approximating the multi-year average over the 2060–2080 period).
+
+For the PGW simulation, the projected, time-evolving GHG concentrations from the SSP3-7.0 scenario were used for the 2022–2066 period. The initial soil conditions were generated using the mean values of CONUS404 historical soil data during the period from WY2017 to WY2021. The CONUS404 historical spectral nudging strategy was adapted in the CONUS404 PGW run based on the perturbed large-scale forcing.
+
+CONUS404 PGW design
+-------------------
+
+.. Keep your existing image directive here, e.g.:
+.. .. image:: path/to/your-image.png
+..    :alt: Schematic diagram of the CONUS404 PGW forcing construction.
+..    :align: center
+..
+.. *Figure 1. Schematic diagram of the CONUS404 PGW forcing construction.*
